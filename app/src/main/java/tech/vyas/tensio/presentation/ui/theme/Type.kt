@@ -1,4 +1,4 @@
-package tech.vyas.tensio.ui.theme
+package tech.vyas.tensio.presentation.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
