@@ -23,8 +23,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import tech.vyas.tensio.domain.model.BpEntry
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -32,7 +33,15 @@ import java.time.format.DateTimeFormatter
 private val formatter = DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm")
 
 @Composable
-fun MainScreen(viewModel: BpEntryViewModel = hiltViewModel()) {
+fun MainScreen(
+    viewModel: BpEntryViewModel = hiltViewModel(
+        checkNotNull(
+            LocalViewModelStoreOwner.current
+        ) {
+            "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
+        }, null
+    )
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     Scaffold(
