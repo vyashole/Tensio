@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import dagger.hilt.android.AndroidEntryPoint
-import tech.vyas.tensio.presentation.MainScreen
+import tech.vyas.tensio.presentation.navigation.AppNavigation
 import tech.vyas.tensio.presentation.ui.theme.TensioTheme
 
 @AndroidEntryPoint
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TensioTheme {
-                MainScreen()
+                AppNavigation()
             }
         }
     }
