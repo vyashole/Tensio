@@ -2,10 +2,10 @@ package tech.vyas.tensio.presentation.navigation
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.List
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -37,7 +37,7 @@ fun AppNavigation() {
 
     val tabs = listOf(
         Triple(Dashboard, "Dashboard", Icons.Default.FavoriteBorder),
-        Triple(Records, "Records", Icons.Default.List),
+        Triple(Records, "Records", Icons.AutoMirrored.Filled.List),
         Triple(Statistics, "Statistics", Icons.Default.BarChart),
     )
 
