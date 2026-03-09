@@ -6,10 +6,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import tech.vyas.tensio.R
 
 @Composable
 fun DashboardScreen() {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text("Charts will appear here")
+        Text(stringResource(R.string.dashboard_placeholder))
     }
 }

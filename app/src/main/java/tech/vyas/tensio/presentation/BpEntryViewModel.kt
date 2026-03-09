@@ -13,14 +13,12 @@ import tech.vyas.tensio.domain.model.BpEntry
 import tech.vyas.tensio.domain.usecase.AddBpEntryUseCase
 import tech.vyas.tensio.domain.usecase.DeleteBpEntryUseCase
 import tech.vyas.tensio.domain.usecase.GetBpEntriesUseCase
-import tech.vyas.tensio.domain.usecase.UpdateBpEntryUseCase
 import javax.inject.Inject
 
 @HiltViewModel
 class BpEntryViewModel @Inject constructor(
     private val getBpEntries: GetBpEntriesUseCase,
     private val addBpEntry: AddBpEntryUseCase,
-    private val updateBpEntry: UpdateBpEntryUseCase,
     private val deleteBpEntry: DeleteBpEntryUseCase
 ) : ViewModel() {
 
@@ -41,10 +39,6 @@ class BpEntryViewModel @Inject constructor(
 
     fun addEntry(entry: BpEntry) {
         viewModelScope.launch { addBpEntry(entry) }
-    }
-
-    fun updateEntry(entry: BpEntry) {
-        viewModelScope.launch { updateBpEntry(entry) }
     }
 
     fun deleteEntry(entry: BpEntry) {

@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Tensio</string>
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_records">Records</string>
+    <string name="tab_statistics">Statistics</string>
+    <string name="cd_add_record">Add Record</string>
+    <string name="dashboard_placeholder">Charts will appear here</string>
+    <string name="statistics_placeholder">Statistics will appear here</string>
+    <string name="bp_reading">%1$d/%2$d mmHg</string>
+    <string name="pulse_reading">Pulse: %1$d bpm</string>
+    <string name="cd_delete_entry">Delete entry</string>
 </resources>
