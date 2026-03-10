@@ -2,8 +2,11 @@ package tech.vyas.tensio.presentation.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.automirrored.outlined.List
+import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.QueryStats
+import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.QueryStats
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -17,17 +20,46 @@ import tech.vyas.tensio.presentation.ui.ThemedPreviews
 import tech.vyas.tensio.presentation.ui.theme.TensioTheme
 
 @Composable
+private fun getTitle(dest: NavKey): String = when (dest) {
+    Dashboard -> stringResource(R.string.tab_dashboard)
+    Records -> stringResource(R.string.tab_records)
+    Statistics -> stringResource(R.string.tab_statistics)
+    else -> ""
+}
+
+private fun getIcon(dest: NavKey): ImageVector = when (dest) {
+    Dashboard -> Icons.Outlined.Dashboard
+    Records -> Icons.AutoMirrored.Outlined.List
+    Statistics -> Icons.Outlined.QueryStats
+    else -> Icons.Outlined.Dashboard
+}
+
+private fun getSelectedIcon(dest: NavKey): ImageVector = when (dest) {
+    Dashboard -> Icons.Filled.Dashboard
+    Records -> Icons.AutoMirrored.Filled.List
+    Statistics -> Icons.Filled.QueryStats
+    else -> Icons.Filled.Dashboard
+}
+
+@Composable
 fun TensioBottomBar(
-    tabs: List<Triple<NavKey, String, ImageVector>>,
+    tabs: List<NavKey>,
     currentDestination: NavKey?,
     onTabSelected: (NavKey) -> Unit,
 ) {
     NavigationBar {
-        tabs.forEach { (dest, label, icon) ->
+        tabs.forEach { dest ->
+            val label = getTitle(dest)
+            val selected = currentDestination == dest
             NavigationBarItem(
-                selected = currentDestination == dest,
+                selected = selected,
                 onClick = { onTabSelected(dest) },
-                icon = { Icon(icon, contentDescription = label) },
+                icon = {
+                    Icon(
+                        if (selected) getSelectedIcon(dest) else getIcon(dest),
+                        contentDescription = label
+                    )
+                },
                 label = { Text(label) }
             )
         }
@@ -37,13 +69,8 @@ fun TensioBottomBar(
 @ThemedPreviews
 @Composable
 private fun TensioBottomBarPreview() = TensioTheme {
-    val previewTabs = listOf(
-        Triple(Dashboard, stringResource(R.string.tab_dashboard), Icons.Default.FavoriteBorder),
-        Triple(Records, stringResource(R.string.tab_records), Icons.AutoMirrored.Filled.List),
-        Triple(Statistics, stringResource(R.string.tab_statistics), Icons.Default.BarChart),
-    )
     TensioBottomBar(
-        tabs = previewTabs,
+        tabs = listOf(Dashboard, Records, Statistics),
         currentDestination = Dashboard,
         onTabSelected = {}
     )

@@ -1,15 +1,9 @@
 package tech.vyas.tensio.presentation.navigation
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import tech.vyas.tensio.R
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -28,12 +22,6 @@ fun AppNavigation() {
 
     val viewModel: BpEntryViewModel = hiltViewModel()
 
-    val tabs = listOf(
-        Triple(Dashboard, stringResource(R.string.tab_dashboard), Icons.Default.FavoriteBorder),
-        Triple(Records, stringResource(R.string.tab_records), Icons.AutoMirrored.Filled.List),
-        Triple(Statistics, stringResource(R.string.tab_statistics), Icons.Default.BarChart),
-    )
-
     Scaffold(
         topBar = {
             TensioTopAppBar(onAddClick = {
@@ -49,7 +37,7 @@ fun AppNavigation() {
         },
         bottomBar = {
             TensioBottomBar(
-                tabs = tabs,
+                tabs = listOf(Dashboard, Records, Statistics),
                 currentDestination = currentDestination,
                 onTabSelected = { dest ->
                     backStack.clear()
