@@ -28,7 +28,9 @@ abstract class DatabaseModule {
         @Provides
         @Singleton
         fun provideDatabase(@ApplicationContext context: Context): TensioDatabase =
-            Room.databaseBuilder(context, TensioDatabase::class.java, "tensio_db").build()
+            Room.databaseBuilder(context, TensioDatabase::class.java, "tensio_db")
+                .addMigrations(TensioDatabase.MIGRATION_1_2)
+                .build()
 
         @Provides
         @Singleton

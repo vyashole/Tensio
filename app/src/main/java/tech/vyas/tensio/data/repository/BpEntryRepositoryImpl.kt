@@ -32,7 +32,8 @@ class BpEntryRepositoryImpl @Inject constructor(
         measuredAt = fromEpochMilli(measuredAt),
         systolic = systolic,
         diastolic = diastolic,
-        pulse = pulse
+        pulse = pulse,
+        comments = comments
     )
 
     private fun BpEntry.toEntity() = BpEntryEntity(
@@ -41,7 +42,8 @@ class BpEntryRepositoryImpl @Inject constructor(
         measuredAt = toEpochMilli(measuredAt),
         systolic = systolic,
         diastolic = diastolic,
-        pulse = pulse
+        pulse = pulse,
+        comments = comments
     )
 
     private fun fromEpochMilli(value: Long): LocalDateTime =

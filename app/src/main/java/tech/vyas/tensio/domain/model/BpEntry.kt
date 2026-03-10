@@ -8,5 +8,6 @@ data class BpEntry(
     val measuredAt: LocalDateTime,
     val systolic: Int,
     val diastolic: Int,
-    val pulse: Int
+    val pulse: Int,
+    val comments: String? = null
 )

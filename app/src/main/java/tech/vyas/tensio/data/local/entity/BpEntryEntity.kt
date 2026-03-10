@@ -10,5 +10,6 @@ data class BpEntryEntity(
     val measuredAt: Long,
     val systolic: Int,
     val diastolic: Int,
-    val pulse: Int
+    val pulse: Int,
+    val comments: String? = null
 )
