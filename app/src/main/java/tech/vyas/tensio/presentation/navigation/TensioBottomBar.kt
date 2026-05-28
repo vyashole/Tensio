@@ -1,12 +1,12 @@
 package tech.vyas.tensio.presentation.navigation
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.automirrored.outlined.List
-import androidx.compose.material.icons.filled.Dashboard
-import androidx.compose.material.icons.filled.QueryStats
-import androidx.compose.material.icons.outlined.Dashboard
-import androidx.compose.material.icons.outlined.QueryStats
+import androidx.compose.material.icons.filled.Analytics
+import androidx.compose.material.icons.filled.AreaChart
+import androidx.compose.material.icons.filled.TableRows
+import androidx.compose.material.icons.outlined.Analytics
+import androidx.compose.material.icons.outlined.AreaChart
+import androidx.compose.material.icons.outlined.TableRows
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -28,17 +28,17 @@ private fun getTitle(dest: NavKey): String = when (dest) {
 }
 
 private fun getIcon(dest: NavKey): ImageVector = when (dest) {
-    Dashboard -> Icons.Outlined.Dashboard
-    Records -> Icons.AutoMirrored.Outlined.List
-    Statistics -> Icons.Outlined.QueryStats
-    else -> Icons.Outlined.Dashboard
+    Dashboard -> Icons.Outlined.AreaChart
+    Records -> Icons.Outlined.TableRows
+    Statistics -> Icons.Outlined.Analytics
+    else -> Icons.Outlined.Analytics
 }
 
 private fun getSelectedIcon(dest: NavKey): ImageVector = when (dest) {
-    Dashboard -> Icons.Filled.Dashboard
-    Records -> Icons.AutoMirrored.Filled.List
-    Statistics -> Icons.Filled.QueryStats
-    else -> Icons.Filled.Dashboard
+    Dashboard -> Icons.Filled.AreaChart
+    Records -> Icons.Filled.TableRows
+    Statistics -> Icons.Filled.Analytics
+    else -> Icons.Filled.Analytics
 }
 
 @Composable

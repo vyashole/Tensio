@@ -10,15 +10,13 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tech.vyas.tensio.domain.model.BpEntry
-import tech.vyas.tensio.domain.usecase.AddBpEntryUseCase
 import tech.vyas.tensio.domain.usecase.DeleteBpEntryUseCase
 import tech.vyas.tensio.domain.usecase.GetBpEntriesUseCase
 import javax.inject.Inject
 
 @HiltViewModel
-class BpEntryViewModel @Inject constructor(
+class RecordsViewModel @Inject constructor(
     private val getBpEntries: GetBpEntriesUseCase,
-    private val addBpEntry: AddBpEntryUseCase,
     private val deleteBpEntry: DeleteBpEntryUseCase
 ) : ViewModel() {
 
@@ -35,10 +33,6 @@ class BpEntryViewModel @Inject constructor(
                     _uiState.update { it.copy(entries = entries, isLoading = false) }
                 }
         }
-    }
-
-    fun addEntry(entry: BpEntry) {
-        viewModelScope.launch { addBpEntry(entry) }
     }
 
     fun deleteEntry(entry: BpEntry) {
